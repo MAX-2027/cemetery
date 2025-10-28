@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cementerio de Mascotas Eternas</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fafafa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a628a, #6b84b0);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #4a628a;
+            margin-top: 0;
+        }
+
+        .gallery, .nicho-digital {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .gallery img, .nicho img, .mascota img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover, .nicho img:hover, .mascota img:hover {
+            transform: scale(1.03);
+        }
+
+        .note {
+            font-style: italic;
+            color: #666;
+        }
+
+        .mascota {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .mascota img {
+            max-width: 300px;
+        }
+
+        .mascota h3 {
+            margin-top: 1rem;
+            color: #4a628a;
+        }
+
+        .nicho {
+            background: #f8f9fc;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            width: 260px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .nicho img[alt*="dog"] {
+            max-width: 320px;
+        }
+
+        .payment-box {
+            background: #f1f4f8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .btc-address {
+            font-family: monospace;
+            font-size: 1rem;
+            background: white;
+            display: inline-block;
+            padding: 0.8rem 1.2rem;
+            border: 2px dashed #4a628a;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            word-spacing: 0.5rem;
+        }
+
+        .copy-btn {
+            margin-top: 0.8rem;
+            background: #4a628a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #364e74;
+        }
+
+        .qr-container {
+            margin-top: 1rem;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Modal (lightbox) */
+        #modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        #modal img {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 10px;
+        }
+
+        #modal span {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Contador */
+        #contador {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: #555;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+            .nicho {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cementerio de Mascotas Eternas</h1>
+        <p>Porque los verdaderos amigos nunca se olvidan 🕊️</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2>🌿 Un espacio eterno para tu mascota</h2>
+            <p>
+                Este es un lugar de paz y recuerdo donde cada mascota tiene su propio homenaje digital y físico.
+                Además de la página conmemorativa, cada familia puede colocar una lápida en un área verde real ubicada en el corazón de una ciudad latinoamericana.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>🏞️ Un lugar de descanso</h2>
+            <p>
+                En el centro de la ciudad, un área verde ha sido destinada para recordar a quienes nos acompañaron con amor incondicional.
+            </p>
+            <div class="gallery">
+                <div>
+                    <img src="1.jpg" alt="Área verde del cementerio de mascotas">
+                    <p class="note">Área verde dedicada a las mascotas eternas</p>
+                </div>
+                <div>
+                    <img src="2.jpg" alt="Nuevo espacio verde">
+                    <p class="note">Uno de los nuevos espacios naturales del cementerio</p>
+                </div>
+                <div>
+                    <img src="centrodelaciudad.jpg" alt="Centro de la ciudad">
+                    <p class="note">Ubicación cercana al centro de la ciudad</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🐾 En memoria</h2>
+            <div class="mascota">
+                <img src="gato 1.jpeg" alt="Gato recordado">
+                <h3>Guinea</h3>
+                <p class="note">Tu ternura y compañía vivirán por siempre en nuestros corazones.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📸 Nicho digital</h2>
+            <p>
+                Aquí descansan digitalmente algunas de las almas más puras que nos acompañaron.  
+                Cada foto representa amor, compañía y gratitud eterna.
+            </p>
+            <div class="nicho-digital">
+                <div class="nicho">
+                    <img src="cat.jpg" alt="Foto de gato recordado">
+                    <h3>Michi</h3>
+                    <p class="note">Siempre curioso, siempre amado.</p>
+                </div>
+                <div class="nicho">
+                    <img src="dog.jpg" alt="Foto de perro recordado">
+                    <h3>Chispas</h3>
+                    <p class="note">Tu lealtad y alegría será recordada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>💰 Contribución simbólica</h2>
+            <div class="payment-box">
+                <p>El alquiler mensual de un espacio conmemorativo es de <strong>15 satoshi</strong>.</p>
+                <p>Tu contribución mantiene viva la memoria de todos nuestros amigos peludos y ayuda a conservar el área verde.</p>
+
+                <div class="qr-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=bc1q7fqrx6xknkdzqfckkhwvpphayfjg69lp679chl" 
+                         alt="Código QR Bitcoin">
+                </div>
+
+                <p>Dirección Bitcoin:</p>
+                <p class="btc-address" id="btcAddress">bc1q7 fqrx 6xkn kdzq fckk hwvp phay fjg6 9lp6 79chl</p>
+                <button class="copy-btn" onclick="copiarDireccion()">📋 Copiar dirección</button>
+
+                <p class="note">Puedes escanear el código QR o copiar la dirección para realizar tu pago.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🌼 Homenajes digitales</h2>
+            <p> Envia la foto y dedicatoria de tu mascota para que su recuerdo viva aquí para siempre   bigtree17a@gmail.com  </p>
+        </section>
+
+        <div id="contador">
+            <p>🌍 Visitas: <span id="visitCount">0</span></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Cementerio de Mascotas Eternas</p>
+        <p>Un lugar para siempre 🕯️</p>
+    </footer>
+
+    <!-- Modal para ampliar imágenes -->
+    <div id="modal">
+        <span id="cerrar">&times;</span>
+        <img id="imagen-ampliada" src="">
+    </div>
+
+    <script>
+        // Lightbox (ampliar imágenes)
+        const modal = document.getElementById("modal");
+        const modalImg = document.getElementById("imagen-ampliada");
+        const cerrar = document.getElementById("cerrar");
+
+        document.querySelectorAll("img").forEach(img => {
+            img.addEventListener("click", () => {
+                modal.style.display = "block";
+                modalImg.src = img.src;
+            });
+        });
+
+        cerrar.onclick = function() {
+            modal.style.display = "none";
+        };
+
+        modal.onclick = function(e) {
+            if (e.target === modal) modal.style.display = "none";
+        };
+
+        // Copiar dirección Bitcoin
+        function copiarDireccion() {
+            const texto = "bc1q7fqrx6xknkdzqfckkhwvpphayfjg69lp679chl";
+            navigator.clipboard.writeText(texto).then(() => {
+                alert("✅ Dirección copiada al portapapeles");
+            }).catch(() => {
+                alert("⚠️ No se pudo copiar la dirección");
+            });
+        }
+
+        // Contador de visitas
+        const countSpan = document.getElementById("visitCount");
+        let visitas = localStorage.getItem("contadorVisitas");
+
+        if (!visitas) {
+            visitas = 1;
+        } else {
+            visitas = parseInt(visitas) + 1;
+        }
+
+        localStorage.setItem("contadorVisitas", visitas);
+        countSpan.textContent = visitas;
+    </script>
+</body>
+</html>
